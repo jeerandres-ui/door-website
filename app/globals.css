@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #1e3a5f;
+  --color-bronze: #1e40af;
+  --color-bronze-light: #93c5fd;
+  --color-bronze-dark: #1e3a8a;
+  --color-paper: #f8fafc;
+  --color-card: #ffffff;
+  --color-line: #cbd5e1;
+  --color-muted: #475569;
+  --color-danger: #b91c1c;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 2px;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes showcase-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Aparición al hacer scroll (ver components/scroll-reveal.tsx) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-ready [data-reveal-delay="1"] { transition-delay: 100ms; }
+.reveal-ready [data-reveal-delay="2"] { transition-delay: 200ms; }
+.reveal-ready [data-reveal-delay="3"] { transition-delay: 300ms; }
+.reveal-ready [data-reveal-delay="4"] { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
